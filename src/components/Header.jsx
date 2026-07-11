@@ -16,26 +16,31 @@ export default function Header() {
   // Track initial mount so we don't trigger navigation when the component first loads
   const isInitialMount = useRef(true);
 
-const location = useLocation();
+  const location = useLocation();
 
-useEffect(() => {
-  if (isInitialMount.current) {
-    isInitialMount.current = false;
-    return;
-  }
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
 
-  
-  if (location.pathname !== '/') return;
+    // Only auto-navigate based on typing if we are actually on the listing page.
+    // If the user navigates to a product details page while typing, don't kick them back.
+    if (location.pathname !== '/') {
+      return;
+    }
 
-  const params = new URLSearchParams();
-  if (debouncedQuery.trim()) {
-    params.set('search', debouncedQuery.trim());
-    params.set('page', '1');
-    navigate(`/?${params.toString()}`);
-  } else {
-    navigate('/');
-  }
-}, [debouncedQuery])
+    const params = new URLSearchParams(location.search);
+    if (debouncedQuery.trim()) {
+      params.set('search', debouncedQuery.trim());
+      params.set('page', '1');
+      navigate(`/?${params.toString()}`);
+    } else {
+      // If search is cleared, we should retain other filters, just remove search
+      params.delete('search');
+      navigate(`/?${params.toString()}`);
+    }
+  }, [debouncedQuery, location.pathname, location.search, navigate]);
 
   const handleSubmit = (e) => {
     e.preventDefault();

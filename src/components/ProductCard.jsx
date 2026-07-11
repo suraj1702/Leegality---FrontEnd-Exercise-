@@ -20,11 +20,14 @@ function StarRating({ rating }) {
 }
 
 export default function ProductCard({ product }) {
+  const navigate = useNavigate();
+  
   const handleClick = () => {   
+    window.scrollTo(0, 0);
     navigate(`/product/${product.id}`);
   };
   return (
-    <div onClick={() =>{handleClick()}} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer h-full">
+    <div onClick={handleClick} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer">
       <div className="bg-gray-50 flex items-center justify-center p-4 aspect-square">
         <img
           src={product.thumbnail}
