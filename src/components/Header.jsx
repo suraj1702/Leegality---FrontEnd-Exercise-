@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams ,useLocation} from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 
@@ -16,27 +16,33 @@ export default function Header() {
   // Track initial mount so we don't trigger navigation when the component first loads
   const isInitialMount = useRef(true);
 
-  useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
+const location = useLocation();
 
-    const params = new URLSearchParams();
-    if (debouncedQuery.trim()) {
-      params.set('search', debouncedQuery.trim());
-      params.set('page', '1');
-      navigate(`/?${params.toString()}`);
-    } else {
-      navigate('/');
-    }
-  }, [debouncedQuery, navigate]);
+useEffect(() => {
+  if (isInitialMount.current) {
+    isInitialMount.current = false;
+    return;
+  }
+
+  
+  if (location.pathname !== '/') return;
+
+  const params = new URLSearchParams();
+  if (debouncedQuery.trim()) {
+    params.set('search', debouncedQuery.trim());
+    params.set('page', '1');
+    navigate(`/?${params.toString()}`);
+  } else {
+    navigate('/');
+  }
+}, [debouncedQuery])
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const params = new URLSearchParams();
     if (query.trim()) params.set('search', query.trim());
     params.set('page', '1');
+    console.log(params)
     navigate(`/?${params.toString()}`);
   };
 

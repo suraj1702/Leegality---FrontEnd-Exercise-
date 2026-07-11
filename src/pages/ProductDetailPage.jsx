@@ -89,8 +89,8 @@ export default function ProductDetailPage() {
           {/* Left — Product Image */}
           <div className="flex items-center justify-center bg-white/5 rounded-xl p-6 min-h-64">
             <img
-              src={product.thumbnail}
-              alt={product.title}
+              src={product?.thumbnail || ''}
+              alt={product?.title || 'Product'}
               className="max-h-80 w-full object-contain"
             />
           </div>
@@ -99,17 +99,17 @@ export default function ProductDetailPage() {
           <div className="flex flex-col gap-4">
 
             {/* Name */}
-            <h1 className="text-2xl font-bold text-text">{product.title}</h1>
+            <h1 className="text-2xl font-bold text-text">{product?.title || 'Unknown Product'}</h1>
 
             {/* Price + Rating inline */}
             <div className="flex items-center gap-4 flex-wrap">
-              <span className="text-3xl font-bold text-text">${product.price.toFixed(2)}</span>
-              <StarRating rating={product.rating} />
+              <span className="text-3xl font-bold text-text">${Number(product?.price || 0).toFixed(2)}</span>
+              <StarRating rating={Number(product?.rating || 0)} />
             </div>
 
             {/* Brand & Category */}
             <div className="space-y-1">
-              {product.brand && (
+              {product?.brand && (
                 <p className="text-sm text-text">
                   <span className="font-semibold">Brand:</span>{' '}
                   <span className="text-textMuted">{product.brand}</span>
@@ -117,7 +117,7 @@ export default function ProductDetailPage() {
               )}
               <p className="text-sm text-text">
                 <span className="font-semibold">Category:</span>{' '}
-                <span className="text-textMuted capitalize">{product.category.replace(/-/g, ' ')}</span>
+                <span className="text-textMuted capitalize">{String(product?.category || '').replace(/-/g, ' ')}</span>
               </p>
             </div>
 
@@ -126,7 +126,7 @@ export default function ProductDetailPage() {
             {/* Description */}
             <div>
               <h2 className="text-lg font-bold text-text mb-2">Description</h2>
-              <p className="text-sm text-textMuted leading-relaxed">{product.description}</p>
+              <p className="text-sm text-textMuted leading-relaxed">{product?.description || 'No description available.'}</p>
             </div>
 
             <hr className="border-white/10" />
@@ -135,13 +135,13 @@ export default function ProductDetailPage() {
             <div>
               <h2 className="text-lg font-bold text-text mb-3">Reviews</h2>
               <div className="space-y-4">
-                {reviews.map((review, idx) => (
+                {Array.isArray(reviews) && reviews.map((review, idx) => (
                   <div key={idx}>
                     <div className="flex items-center gap-3 mb-1">
-                      <span className="font-semibold text-sm text-text">{review.reviewerName}</span>
-                      <StarRating rating={review.rating} />
+                      <span className="font-semibold text-sm text-text">{review?.reviewerName || 'Anonymous'}</span>
+                      <StarRating rating={Number(review?.rating || 0)} />
                     </div>
-                    <p className="text-sm text-textMuted leading-relaxed">{review.comment}</p>
+                    <p className="text-sm text-textMuted leading-relaxed">{review?.comment || ''}</p>
                   </div>
                 ))}
               </div>

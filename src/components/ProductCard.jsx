@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Star } from 'lucide-react';
 
 function StarRating({ rating }) {
@@ -20,30 +20,29 @@ function StarRating({ rating }) {
 }
 
 export default function ProductCard({ product }) {
+  const handleClick = () => {   
+    navigate(`/product/${product.id}`);
+  };
   return (
-    <Link to={`/product/${product.id}`} className="block h-full">
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer">
-        {/* Image */}
-        <div className="bg-gray-50 flex items-center justify-center p-4 aspect-square">
-          <img
-            src={product.thumbnail}
-            alt={product.title}
-            className="object-contain h-full w-full"
-            loading="lazy"
-          />
-        </div>
+    <div onClick={() =>{handleClick()}} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer h-full">
+      <div className="bg-gray-50 flex items-center justify-center p-4 aspect-square">
+        <img
+          src={product.thumbnail}
+          alt={product.title}
+          className="object-contain h-full w-full"
+          loading="lazy"
+        />
+      </div>
 
-        {/* Info */}
-        <div className="p-3 flex flex-col gap-1.5">
-          <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug">
-            {product.title}
-          </h3>
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-base font-bold text-gray-900">${product.price.toFixed(2)}</span>
-            <StarRating rating={product.rating} />
-          </div>
+      <div className="p-3 flex flex-col gap-1.5">
+        <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug">
+          {product.title}
+        </h3>
+        <div className="flex items-center gap-3 flex-wrap">
+          <span className="text-base font-bold text-gray-900">${product.price?.toFixed(2) || '0.00'}</span>
+          <StarRating rating={product.rating} />
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
